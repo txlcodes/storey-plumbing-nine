@@ -1,26 +1,124 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  /* Cobalt — from the Storey logo */
+  --color-cobalt-50: #eef4ff;
+  --color-cobalt-100: #d9e6ff;
+  --color-cobalt-200: #bcd2ff;
+  --color-cobalt-300: #8eb4ff;
+  --color-cobalt-400: #5a8bfa;
+  --color-cobalt-500: #3563ed;
+  --color-cobalt-600: #2348d6;
+  --color-cobalt-700: #1d39ad;
+  --color-cobalt-800: #1d3389;
+  --color-cobalt-900: #1d306d;
+  --color-cobalt-950: #151f44;
+
+  /* Warm sand / cream */
+  --color-sand-50: #fbf8f2;
+  --color-sand-100: #f5eee0;
+  --color-sand-200: #ece0c9;
+
+  /* Friendly amber accent */
+  --color-amber-400: #f6b73c;
+  --color-amber-500: #ed9b13;
+  --color-amber-600: #c97a08;
+
+  --color-ink: #1a2236;
+  --color-slatey: #5a6478;
+
+  --font-display: var(--font-fraunces), Georgia, serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+
+  --shadow-card: 0 22px 55px -22px rgba(26, 34, 54, 0.28);
+  --shadow-soft: 0 10px 34px -16px rgba(26, 34, 54, 0.18);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+* { box-sizing: border-box; }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 96px;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  color: #232c40;
+  background: #ffffff;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.06;
+}
+
+.container-x {
+  width: 100%;
+  max-width: 1240px;
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+}
+
+.kicker {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-size: 0.74rem;
+}
+
+.text-grad {
+  background: linear-gradient(100deg, #5a8bfa 0%, #2348d6 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.bg-grad { background: linear-gradient(120deg, #3563ed 0%, #2348d6 100%); }
+.bg-grad-deep { background: linear-gradient(160deg, #1d306d 0%, #151f44 130%); }
+
+/* Hand-script feel for the tagline */
+.tagline {
+  font-family: var(--font-fraunces), Georgia, serif;
+  font-style: italic;
+  font-weight: 500;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.reveal { opacity: 0; }
+.reveal.in-view { animation: fadeUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+.reveal-delay-1.in-view { animation-delay: 0.08s; }
+.reveal-delay-2.in-view { animation-delay: 0.16s; }
+.reveal-delay-3.in-view { animation-delay: 0.24s; }
+.reveal-delay-4.in-view { animation-delay: 0.32s; }
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+.animate-marquee { animation: marquee 30s linear infinite; }
+
+@keyframes pulsedot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+.animate-pulsedot { animation: pulsedot 1.6s ease-in-out infinite; }
+
+@keyframes floaty {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+.animate-floaty { animation: floaty 5s ease-in-out infinite; }
+
+a, button { outline-color: var(--color-cobalt-500); }
+::selection { background: #3563ed; color: #fff; }
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee, .animate-floaty, .reveal { animation: none; opacity: 1; }
 }
